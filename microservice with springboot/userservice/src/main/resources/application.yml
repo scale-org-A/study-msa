@@ -1,0 +1,53 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: user-service
+  rabbitmq:
+    host: 127.0.0.1
+    port: 5672
+    username: guest
+    password: guest
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: true
+#  datasource:
+#    driver-class-name: org.h2.Driver
+#    url: jdbc:h2:mem:testdb
+  config:
+    import: "optional:configserver:http://127.0.0.1:8888/"
+  cloud:
+    config:
+      name: userservice
+      profile: default
+
+eureka:
+  instance:
+    instance-id: ${spring.cloud.client.hostname}:${spring.application.instance_id:${random.value}}
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+greeting:
+  message: Welcome to the Simple E-commerce.
+
+logging:
+  level:
+    com.example.userservice.client: DEBUG
+
+#token:
+#  expiration_time: 86400000
+##  1day
+#  secret: user_token
+
+management:
+  endpoint:
+    web:
+      exposure:
+        include: refresh, health, beans, busrefresh
